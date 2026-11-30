@@ -4,17 +4,13 @@ on:
   # Hemhub startar jobbet måndag och tisdag klockan 08.00 svensk tid.
   workflow_dispatch:
 
-permissions:
-  pages: write
-  id-token: write
-  contents: read
-
 jobs:
-  scrape-and-deploy:
+  build:
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       # Versionerna hålls på de major som kör Node 24. Node 20 fasas ut, och
       # GitHub tvingade redan över de gamla dit med en varning i varje körning.
@@ -35,8 +31,8 @@ jobs:
       # BO publicerar veckomenyn som bild; OCR körs lokalt utan API-tjänst.
       - name: Install Swedish OCR
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-swe
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends tesseract-ocr tesseract-ocr-swe
 
       - name: Run scrapers
         run: python scripts/scrape_menus.py
@@ -63,10 +59,42 @@ jobs:
           npm run build
 
       - name: Upload Pages artifact
+        id: upload
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: nextjs-luns-se/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Wait for the uploaded Pages artifact
+        id: artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        run: |
+          for attempt in {1..12}; do
+            if name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" |
+                jq -er --arg id "$ARTIFACT_ID" '.artifacts[] | select((.id | tostring) == $id and .expired == false) | .name'); then
+              echo "name=$name" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Uploaded Pages artifact $ARTIFACT_ID is unavailable"
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ steps.artifact.outputs.name }}

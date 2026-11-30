@@ -180,6 +180,16 @@ datafilerna visade därefter 46 restauranger och samma skraptid 15.11.48.
 Testservern på dev01 visade samtidigt ändringarna på Dev.
 [Verifierad publicering från hemhub](https://github.com/Henchibench/luns.se/actions/runs/46435544111).
 
+### Separat publicering och återförsök den 30 november 2026
+
+Byggjobbet ger varje uppladdning ett eget namn och lämnar paketets ID
+till publiceringsjobbet. Det jobbet väntar i upp till en minut på att
+GitHub ska lista just det paketet och ger sedan Pages dess namn. Om
+publiceringen misslyckas kan en omkörning av misslyckade jobb använda
+det redan uppladdade paketet utan att skrapa om. Om paketet hunnit gå ut
+behövs ett nytt bygge. Vid hämtning av Ubuntuindex och svenska OCR paket
+får apt nu göra upp till tre återförsök vid tillfälliga nätfel.
+
 ## Låst Ubuntu-version i Actions, 2026-10-20
 
 GitHub aviserade att ubuntu-latest flyttas till Ubuntu 26.04. På Henriks
