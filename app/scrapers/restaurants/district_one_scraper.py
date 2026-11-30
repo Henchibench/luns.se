@@ -11,6 +11,9 @@ from ..menu_week import DAYS, menu_monday, validity_row
 
 class DistrictOneScraper(BaseScraper):
     allow_previous_menu = False
+    # Restaurangens publika lunchark, verifierat mot lunch.js den 30 november 2026.
+    SHEET_URL = ('https://docs.google.com/spreadsheets/d/'
+                 '1Lu7uxtjt2bhSZ5eteO5kNKEpDb3MKcJwmvStaB631xA/gviz/tq?tqx=out:csv')
 
     def __init__(self):
         super().__init__({
@@ -21,15 +24,20 @@ class DistrictOneScraper(BaseScraper):
 
     def scrape(self):
         try:
-            soup = self.get_page_content()
-            if not soup or not soup.select_one('#lunch') or not soup.select_one('script[src="lunch.js"]'):
-                raise ValueError('lunchsektionen eller dess skript saknas')
-            script = requests.get(urljoin(self.url, 'lunch.js'), timeout=15)
-            script.raise_for_status()
-            source = re.search(r'const SHEET_URL\s*=\s*"(https://docs\.google\.com/spreadsheets/d/[\w-]+/gviz/tq\?tqx=out:csv)"', script.text)
-            if not source:
-                raise ValueError('källan till lunchflikarna saknas')
-            response = requests.get(source[1], timeout=15)
+            soup = self.get_page_content(self.url)
+            sheet_url = self.SHEET_URL
+            info = []
+            if soup is not None:
+                if not soup.select_one('#lunch') or not soup.select_one('script[src="lunch.js"]'):
+                    raise ValueError('lunchsektionen eller dess skript saknas')
+                script = requests.get(urljoin(self.url, 'lunch.js'), timeout=15)
+                script.raise_for_status()
+                source = re.search(r'const SHEET_URL\s*=\s*"(https://docs\.google\.com/spreadsheets/d/[\w-]+/gviz/tq\?tqx=out:csv)"', script.text)
+                if not source:
+                    raise ValueError('källan till lunchflikarna saknas')
+                sheet_url = source[1]
+                info = [li.get_text(' ', strip=True) for li in soup.select('#lunch .lunch-features-list li')]
+            response = requests.get(sheet_url, timeout=15)
             response.raise_for_status()
             reader = csv.reader(io.StringIO(response.content.decode('utf-8-sig')))
             if next(reader, [])[:3] != ['Dag', 'Kategori', 'Rätt (SV)']:
@@ -39,7 +47,6 @@ class DistrictOneScraper(BaseScraper):
             weeks = [day for day, _, _ in rows if day.startswith('Vecka')]
             if weeks != [f'Vecka {monday.isocalendar().week}']:
                 return {self.name: [f'INFO:{day} - Restaurant Info: Menybesked: Ingen bekräftad meny för den här veckan.' for day in DAYS]}
-            info = [li.get_text(' ', strip=True) for li in soup.select('#lunch .lunch-features-list li')]
             items = []
             for day in DAYS:
                 dishes = [f'{day}|<strong>{category or "Lunch"}</strong> - {dish}'

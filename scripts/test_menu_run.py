@@ -11,6 +11,20 @@ from scripts import scrape_menus as runner
 
 
 class MenuRunTests(unittest.TestCase):
+    def test_district_one_fetches_live_sheet_when_homepage_is_unavailable(self):
+        scraper = DistrictOneScraper()
+        for week in (48, 49):
+            csv_text = f'Dag,Kategori,Rätt (SV)\nVecka {week},,\nMåndag,Fisk,A\n'
+            with patch.object(scraper, 'get_page_content', return_value=None), \
+                 patch('app.scrapers.restaurants.district_one_scraper.requests.get',
+                       return_value=Mock(content=csv_text.encode())) as fetch, \
+                 patch('app.scrapers.restaurants.district_one_scraper.menu_monday', return_value=date(2026, 11, 30)):
+                rows = scraper.scrape()[scraper.name]
+            fetch.assert_called_once_with(scraper.SHEET_URL, timeout=15)
+            self.assertEqual([row for row in rows if '|' in row],
+                             ['Måndag|<strong>Fisk</strong> - A'] if week == 49 else [])
+            self.assertFalse(any('Pris:' in row for row in rows))
+
     def test_fallback_requires_original_date_and_respects_calendar(self):
         monday = date(2026, 11, 30)
         menus = {'Skyline': ['daily'], 'District One': ['weekly']}
