@@ -160,6 +160,26 @@ att versionen utan GitHubs schema släpps. Tisdagen fångar upp sena
 veckomenyer. Restauranger som enbart lägger ut dagens lunch kan sakna
 aktuella rätter onsdag till fredag.
 
+Timern aktiverades för hench på dev01 den 30 november 2026.
+Systemd verifierade båda enheterna och visade nästa start den 1 december
+08.00, följd av den 7 och 8 december 08.00. Användartjänsterna fortsätter
+efter utloggning. Vid provstart via den installerade tjänsten registrerade
+GitHub begäran 14.54.54 och startade jobbet 14.54.59 svensk tid.
+Byggpaketet laddades upp 15.02.50. Pages hittade då inget paket, trots
+att GitHub strax därefter listade paketet för samma körning.
+När det misslyckade jobbet kördes om laddades ett andra paket upp med
+samma namn. Pages hittade då två och avbröt. Om uppladdningen redan
+lyckats i det sammanslagna jobbet behövs därför en ny manuell start med
+ett eget körningsnummer. Felet vid OCR installation inträffade däremot
+före uppladdningen och kunde åtgärdas genom att köra om samma jobb.
+[Provkörningen från hemhub](https://github.com/Henchibench/luns.se/actions/runs/46433254761).
+
+En ny begäran från samma tjänst registrerades 15.07.54. Jobbet startade
+fem sekunder senare och Pages publicerade 15.12.33. De båda publika
+datafilerna visade därefter 46 restauranger och samma skraptid 15.11.48.
+Testservern på dev01 visade samtidigt ändringarna på Dev.
+[Verifierad publicering från hemhub](https://github.com/Henchibench/luns.se/actions/runs/46435544111).
+
 ## Låst Ubuntu-version i Actions, 2026-10-20
 
 GitHub aviserade att ubuntu-latest flyttas till Ubuntu 26.04. På Henriks
