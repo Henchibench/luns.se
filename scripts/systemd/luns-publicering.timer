@@ -1,0 +1,9 @@
+[Unit]
+Description=Uppdatera lunchmenyer på måndag och tisdag
+
+[Timer]
+OnCalendar=Mon,Tue *-*-* 08:00:00 Europe/Stockholm
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

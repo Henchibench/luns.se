@@ -103,6 +103,63 @@ verifierade nollan, rätt period och förklaringen utan sidledsflöde.
 Inga fel eller varningar registrerades under kontrollen av statistikrutan.
 Första riktiga registreringen i Umami kan kontrolleras efter publicering.
 
+## Sen publicering den 30 november 2026
+
+Klockan 14.36 svensk tid visade `https://luns.se/data/menus.json`
+fortfarande skrapningen från fredagen den 27 november. Måndagens
+[körning](https://github.com/Henchibench/luns.se/actions/runs/46421606112)
+skapades 13.45. Ubuntu svarade med HTTP 503 vid hämtning av
+`tesseract-ocr-swe`. Jobbet avslutades med kod 100 före skrapningen.
+Vid omkörning av samma revision gick installationen igenom. Pages
+publicerade 14.39. De publika filerna för menyer och restauranger hade
+samma nya tidsstämpel från 14.38 och innehöll 46 restauranger.
+
+Schemat hade också börjat missa morgonen. Första schemalagda körningen
+skapades 12.35, 14.09, 12.57, 12.45 respektive 12.38 svensk tid under
+veckans fem vardagar från den 23 november. Detta är GitHubs registrerade
+start av körningarna, före paketinstallation och bygge. Tiderna i
+[det äldre underlaget](minne/repo-06.md) gäller en tidigare mätperiod.
+
+Den 24 och 25 november stannade tre körningar senare i kedjan.
+Loggarna visade att uppladdningen lyckades men att Pages sedan saknade
+byggpaketet vid publicering. Kontrollera därför både det första steg som
+misslyckades och tidsstämpeln i den publika menyfilen vid nästa incident.
+
+### Start från egen server
+
+De fyra senaste manuella körningarna före den 30 november tog mellan två
+minuter och 28 sekunder och två minuter och 50 sekunder från registrering
+till avslut. En egen timer kan använda samma ingång som knappen
+`Run workflow`. GitHub sköter fortfarande skrapningen, bygget och Pages.
+Den externa klockan styr när begäran skickas. GitHub kan fortfarande ha kö.
+
+Repot innehåller en användartimer för systemd i
+[`scripts/systemd`](../scripts/systemd/). Starttiden är 08.00 på
+måndagar och tisdagar i `Europe/Stockholm`. Kommandot kan
+köras från valfri katalog på en värd med inloggad GitHub CLI och
+behörighet att starta arbetsflödet i repot.
+
+```sh
+gh workflow run scrape-and-deploy.yml --repo Henchibench/luns.se --ref main
+```
+
+Vid installation på en vald Linuxvärd kopieras båda filerna till
+`~/.config/systemd/user/` för kontot med behörighet. Användarens
+systemd måste vara igång även efter utloggning. Följande kommandon
+laddar timern och visar nästa start i värdens lokala tid.
+
+```sh
+systemctl --user daemon-reload
+systemctl --user enable --now luns-publicering.timer
+systemctl --user list-timers luns-publicering.timer
+```
+
+En lyckad tjänstekörning betyder att GitHub tog emot begäran. Kontrollera
+den nya manuella körningen och tidsstämpeln i den publika menyfilen före
+att versionen utan GitHubs schema släpps. Tisdagen fångar upp sena
+veckomenyer. Restauranger som enbart lägger ut dagens lunch kan sakna
+aktuella rätter onsdag till fredag.
+
 ## Låst Ubuntu-version i Actions, 2026-10-20
 
 GitHub aviserade att ubuntu-latest flyttas till Ubuntu 26.04. På Henriks

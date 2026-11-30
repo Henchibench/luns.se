@@ -1,0 +1,7 @@
+[Unit]
+Description=Starta publicering av Luns hos GitHub
+
+[Service]
+Type=oneshot
+Environment=GH_PROMPT_DISABLED=1
+ExecStart=/usr/bin/env gh workflow run scrape-and-deploy.yml --repo Henchibench/luns.se --ref main

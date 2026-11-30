@@ -46,7 +46,7 @@ Svara på svenska. Ett kort ger mandat inom kortets omfattning, inte mer.
   eller dokumentation. Kontrollera status och lämna http://10.0.1.34:3002/.
   Vid dokumentationsändring räcker minnestester + bygge och befintlig frisk
   testserver om sajtkoden är identisk; skapa ingen onödig skrapkörning.
-- En merge till main publicerar inte själv: workflow kör på schema/manuellt.
+- Efter släpp startas publiceringen via hemhubs timer eller manuellt.
   Ändra inte workflow som del av ett vanligt kort.
 
 ## Spara ny kunskap
