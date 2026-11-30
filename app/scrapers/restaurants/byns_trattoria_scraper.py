@@ -87,8 +87,11 @@ class BynsTrattoriaScraper(WeeklyPdfScraper):
                 raise ValueError('lunchsidans PDF-länk saknas')
             url = urldefrag(urljoin(self.menu_url, frame['src']))[0]
             text, modified = self.fetch_pdf_text(url)
-            week, rows = self.parse_week(text)
             monday = menu_monday()
+            notice = 'Just nu har vi inte lunchöppet på vardagar.'
+            if notice in self.compact(text) and 'LUNCHMENY' not in text.upper():
+                return {self.name: self.info_for_all_days('Menybesked: ' + notice) + [validity_row(monday)]}
+            week, rows = self.parse_week(text)
             if week == monday.isocalendar().week and self.is_recent(modified):
                 return {self.name: rows + [validity_row(monday)]}
             stamp = f' PDF-filen ändrades {modified:%Y-%m-%d}.' if modified else ''

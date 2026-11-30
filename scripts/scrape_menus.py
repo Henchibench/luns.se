@@ -12,7 +12,7 @@ import os
 import random
 import sys
 import time
-from datetime import datetime
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 import requests
@@ -66,6 +66,7 @@ from app.scrapers.restaurants.terrassen_scraper import TerrassenScraper
 from app.scrapers.restaurants.uni3_scraper import Uni3Scraper
 from app.scrapers.restaurants.universitetsklubben_scraper import UniversitetsklubbenScraper
 from app.restaurant_data import restaurant_locations, LOCATIONS
+from app.scrapers.menu_week import menu_monday
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 logger = logging.getLogger(__name__)
@@ -81,14 +82,33 @@ MAX_RETRIES = 2
 RETRY_DELAY = 3  # seconds
 
 
-def load_previous_menus():
-    """Fetch the currently live menu data as fallback."""
+def eligible_previous_menus(data, today):
+    """Keep only menus traced to a successful fetch in the displayed period."""
+    dates = data.get("metadata", {}).get("menu_source_dates", {})
+    previous = {}
+    for name, rows in data.get("menus", {}).items():
+        try:
+            fetched = date.fromisoformat(dates[name])
+        except (KeyError, TypeError, ValueError):
+            continue
+        daily = restaurant_locations.get(name, {}).get("daily_menu_only", False)
+        if fetched > today or menu_monday(fetched) != menu_monday(today):
+            continue
+        if (daily or fetched.weekday() >= 5) and fetched != today:
+            continue
+        previous[name] = (rows, dates[name])
+    return previous
+
+
+def load_previous_menus(today):
+    """Fetch live menus with known source dates eligible for reuse."""
     try:
         resp = requests.get(LIVE_MENUS_URL, timeout=10)
         resp.raise_for_status()
         data = resp.json()
-        logger.info(f"[FALLBACK] Loaded previous data with {len(data.get('menus', {}))} restaurants")
-        return data.get("menus", {})
+        previous = eligible_previous_menus(data, today)
+        logger.info(f"[FALLBACK] {len(previous)} menus eligible for reuse")
+        return previous
     except Exception as e:
         logger.warning(f"[FALLBACK] Could not load previous data: {e}")
         return {}
@@ -125,7 +145,7 @@ def scrape_with_retry(scraper):
     return scraper.scrape()
 
 
-def scrape_all_menus(previous_menus):
+def scrape_all_menus(previous_menus, today):
     """Run all scrapers and return the combined menus dict."""
     scrapers = [
         BarSchiacciateScraper(),
@@ -177,27 +197,25 @@ def scrape_all_menus(previous_menus):
     ]
 
     menus = {}
+    source_dates = {}
     for scraper in scrapers:
         try:
             result = scrape_with_retry(scraper)
-            items = result.get(scraper.name, [])
-
-            if (is_scrape_failure(items) and scraper.name in previous_menus
-                    and scraper.allow_previous_menu):
-                logger.warning(f"[FALLBACK] {scraper.name}: using previous data")
-                menus[scraper.name] = previous_menus[scraper.name]
-            else:
-                menus.update(result)
-                logger.info(f"[OK] {scraper.name}: {len(items)} items")
+            items = result[scraper.name]
         except Exception as e:
-            if scraper.name in previous_menus and scraper.allow_previous_menu:
-                logger.warning(f"[FALLBACK] {scraper.name}: {e} — using previous data")
-                menus[scraper.name] = previous_menus[scraper.name]
-            else:
-                logger.error(f"[FAIL] {scraper.name}: {e}")
-                menus[scraper.name] = [f"Error: {e}"]
+            logger.error(f"[FAIL] {scraper.name}: {e}")
+            items = ["Ett fel uppstod vid hämtning av menyn"]
+        if items and not is_scrape_failure(items):
+            source_dates[scraper.name] = today.isoformat()
+            logger.info(f"[OK] {scraper.name}: {len(items)} items")
+        elif scraper.allow_previous_menu and scraper.name in previous_menus:
+            items, source_dates[scraper.name] = previous_menus[scraper.name]
+            logger.warning(f"[FALLBACK] {scraper.name}: source dated {source_dates[scraper.name]}")
+        else:
+            logger.warning(f"[FAIL] {scraper.name}: no current menu available")
+        menus[scraper.name] = items
 
-    return menus
+    return menus, source_dates
 
 
 def shuffle_menus(menus):
@@ -304,13 +322,15 @@ def build_menus_response(menus):
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-    previous_menus = load_previous_menus()
+    today = datetime.now(ZoneInfo("Europe/Stockholm")).date()
+    previous_menus = load_previous_menus(today)
 
     logger.info("Starting menu scrape...")
-    menus = scrape_all_menus(previous_menus)
+    menus, source_dates = scrape_all_menus(previous_menus, today)
     menus = shuffle_menus(menus)
 
     menus_data = build_menus_response(menus)
+    menus_data["metadata"]["menu_source_dates"] = source_dates
     restaurants_data = build_restaurants_response(menus)
     restaurants_data["scrape_timestamp"] = menus_data["scrape_timestamp"]
 

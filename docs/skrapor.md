@@ -59,6 +59,37 @@ kräver jämförelse för alla restauranger, inte enbart det aktuella kortet.
 Äldre exempel om stående menyer, foodtrucks, selektorer och plattformar finns
 i minne/register.md. De är felsökningsunderlag, inte dagens restauranginventering.
 
+## Reservmenyer och ändrade lunchkällor den 30 november 2026
+
+Måndagens publicering återanvände fem menyer efter källfel trots att
+föregående publicering var från fredagen. Produktionsloggen nämnde
+District One, Östgöta Kök, Restaurant Pier 11, Poh Keh Masthugget och
+Seven Seasons. Filens nya tidsstämpel sade inget om när deras menyer
+senast hade hämtats.
+
+Körningen sparar nu datumet för senaste lyckade hämtning per restaurang i
+`metadata.menu_source_dates`. En reserv behåller sitt ursprungliga datum.
+Den måste höra till samma visningsvecka. För en restaurang som visar
+enbart dagens meny krävs samma dag. Äldre filer utan ursprungsdatum och
+menyer hämtade en annan dag under helgen kan inte användas som reserv.
+Skrapor som avstår från reservmenyer behåller det beteendet.
+
+Bongos original för vecka 49 har fisk och kött under varje dag samt en
+gemensam vegetarisk rätt. Rubriken för hämtmat avslutar menyn. Kontrollen
+mot den renderade sidan gav tre rätter varje vardag, med priserna 169,
+159 och 159 kr. Byns original säger uttryckligen att restaurangen just nu
+saknar vardagslunch. Det ger fem menybesked och noll rätter. Båda
+skraporna kontrollerar originalet på nytt vid nästa körning.
+[Bongos lunch](https://goteborg.bongobar.se/lunch) och
+[Byns lunch](https://www.bynstrattoria.se/food/lunch).
+
+District Ones tidigare lunchadress gav 404. Lunchflikarna på startsidan
+läser ett publikt kalkylark. Skrapan följer sidans eget skript till arket
+och läser de svenska kolumnerna samt veckonumret. Vecka 49 innehöll fem
+dagsrätter och tre gemensamma alternativ varje vardag. Sidan anger
+lunchpriset 135 kr. Källan anger veckonummer utan årtal.
+[District Ones lunch](https://www.districtone.se/#lunch).
+
 ## Ophelia på Lindholmen, 2026-10-24
 
 Tillagd efter Henriks beställning utifrån ett tips via kontaktformuläret.
