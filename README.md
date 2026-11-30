@@ -63,4 +63,4 @@ See [DEV_SETUP.md](DEV_SETUP.md) for more details.
 
 ## Deployment
 
-Fully automated via GitHub Actions. Push to `main` or wait for the scheduled cron. To trigger manually: Actions > "Scrape and Deploy" > Run workflow.
+GitHub Actions builds and publishes the released version on `main` when it receives a workflow dispatch. The timer for hemhub requests a run on Monday and Tuesday at 08.00 in Stockholm. For a manual start, open Actions, choose Scrape and Deploy, then select Run workflow. See [deployment and timer setup](docs/utveckling.md#start-från-egen-server).
