@@ -90,6 +90,12 @@ dagsrätter och tre gemensamma alternativ varje vardag. Sidan anger
 lunchpriset 135 kr. Källan anger veckonummer utan årtal.
 [District Ones lunch](https://www.districtone.se/#lunch).
 
+Vid första släppet den 30 november gav startsidan 404 från GitHub trots
+att den svarade på dev01. Om startsidan inte går att hämta läser skrapan
+nu restaurangens eget verifierade ark direkt. Samma kontroll av vecka och
+svenska kolumner gäller. Pris och serveringstider tas enbart från en
+hämtad lunchsida. Båda läsvägarna gav åtta rätter per dag vecka 49.
+
 ## Ophelia på Lindholmen, 2026-10-24
 
 Tillagd efter Henriks beställning utifrån ett tips via kontaktformuläret.
