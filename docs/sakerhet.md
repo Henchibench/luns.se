@@ -24,6 +24,30 @@ Vid minnesuppdelningen i september gjordes ingen ny sårbarhetsskanning.
 Detaljer och tidigare incidenter: minne/register.md → säkerhetsavsnitten.
 Ny utredning ska ange datum, källa, berörda versioner och verifierat resultat.
 
+## `cross-spawn` 7.1.2, 2026-12-01
+
+Symptom: Kontrollens mätning på Dev pekade ut GHSA-ghv9-86vm-4v8m och
+CVE-2026-137199, en critical kommandoinjektion när batchfiler startas i
+Windows. Egen mätning med `npm ls cross-spawn --all --include=dev` bekräftade
+7.0.6 via ESLint och via Tailwind, Sucrase, Glob och Foreground Child.
+Mätningen med `npm ls cross-spawn --omit=dev` var tom.
+
+Orsak och lösning: Båda konsumenterna tillät en rättad version men lockfilen
+höll kvar 7.0.6. En riktad override med golvet `^7.1.2` flyttade den enda
+installerade kopian till 7.1.2. Den versionen behåller stöd för Node 8 och
+innehåller även upstreams kompatibilitetsrättning för batchfiler efter den
+första säkerhetsrättningen i 7.1.0.
+
+Källa: Kontrollens paketkort, [GitHubs granskade rådgivning](https://github.com/advisories/GHSA-ghv9-86vm-4v8m),
+[upstreams utgåva 7.1.2](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2)
+och npm registret, kontrollerade 2026-12-01. Rådgivningen anger intervallet
+`>= 7.0.0, < 7.1.0` som sårbart och 7.1.0 som första rättade version.
+Verifiering: beroendemätningen visar endast 7.1.2 i utvecklingsträdet och
+ingen kopia i produktionsträdet. `npm audit --include=dev` saknar därefter
+träff på `cross-spawn` och ger åtta separata moderate träffar för Glob och
+Minimatch. `npm audit --omit=dev` ger noll produktionssårbarheter. Samtliga
+46 Nodetester och produktionsbygget passerar.
+
 ## `next` 15.5.29, 2026-11-20
 
 Symptom: Kontrollens mätning på Dev pekade ut tre moderate sårbarheter i

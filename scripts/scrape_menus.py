@@ -32,6 +32,7 @@ from app.scrapers.restaurants.cuckoos_nest_scraper import CuckoosNestScraper
 from app.scrapers.restaurants.jarntorget_extra_scrapers import (
     VitaScraper, GillestuganScraper, SchnitzelplatzScraper, TaiShanghaiScraper,
 )
+from app.scrapers.restaurants.daawat_scraper import DaawatScraper
 from app.scrapers.restaurants.district_one_scraper import DistrictOneScraper
 from app.scrapers.restaurants.encounter_asian_scraper import EncounterAsianScraper
 from app.scrapers.restaurants.feskekorka_scraper import FeskekorkaScraper
@@ -161,6 +162,7 @@ def scrape_all_menus(previous_menus, today):
         GillestuganScraper(),
         SchnitzelplatzScraper(),
         TaiShanghaiScraper(),
+        DaawatScraper(),
         DistrictOneScraper(),
         EncounterAsianScraper(),
         FeskekorkaScraper(),
