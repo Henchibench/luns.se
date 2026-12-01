@@ -204,7 +204,7 @@ restaurant_locations = {
         "longitude": 11.9472573,
         "website": "https://www.compass-group.se/restauranger-och-menyer/ovriga-restauranger/seven-seasons/",
         "area": "Lindholmen",
-        "lunch_hours": "Mån–fre 07.30–16.00"
+        "lunch_hours": "Vardagar 11.00 till 13.30"
     },
     "Vita": {
         "description": "Italiensk restaurang i Saluhall Briggen på Nordhemsgatan. Vardagslunch med soppa eller sallad, kaffe och kaka.",
@@ -234,6 +234,16 @@ restaurant_locations = {
         "website": "https://schnitzelplatz.se/",
         "menu_url": "https://schnitzelplatz.se/lunch/",
         "area": "Järntorget/Linné"
+    },
+    "Daawat Masthugget": {
+        "description": "Indisk lunch på Första Långgatan 30.",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Daawat%20Masthugget%2C%20F%C3%B6rsta%20L%C3%A5nggatan%2030%2C%20G%C3%B6teborg",
+        "latitude": 57.699355,
+        "longitude": 11.944284,
+        "website": "https://daawat.se/masthugget/",
+        "menu_url": "https://daawatmasthugget.kvartersmenyn.se/",
+        "area": "Järntorget/Linné",
+        "lunch_hours": "Vardagar 11.00 till 15.00"
     },
     "Tai Shanghai": {
         "description": "Kinesisk restaurang på Haga Östergata med lunch tisdag till fredag. Lunchmenyn publiceras på Kvartersmenyn.",

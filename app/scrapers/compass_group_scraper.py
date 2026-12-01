@@ -22,10 +22,8 @@ class CompassGroupScraper(BaseScraper):
     Compass nummer på en restaurang följer skrapan med, och en trasig sida
     märks direkt i stället för att tyst ge en tom meny.
 
-    OBS: alla Compass-restauranger publicerar inte hit. Terrassen och Seven
-    Seasons svarar med noll dagar trots att de har menyer — deras går via
-    Mashie respektive menydags. Kontrollera att API:et faktiskt har data innan
-    du flyttar över en restaurang.
+    Kontrollera att API:et har data för restaurangen. Terrassen använder
+    Mashie och Seven Seasons läser de daterade lunchrätterna på sin egen sida.
     """
 
     SWEDISH_DAYS = ['Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag']

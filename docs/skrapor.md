@@ -59,6 +59,27 @@ kräver jämförelse för alla restauranger, inte enbart det aktuella kortet.
 Äldre exempel om stående menyer, foodtrucks, selektorer och plattformar finns
 i minne/register.md. De är felsökningsunderlag, inte dagens restauranginventering.
 
+## Seven Seasons den 1 december 2026
+
+Luns hämtade menyn från Menydags. Tisdagens svamprätt saknade då
+sesam och sulfit som restaurangen angav. Skrapan läser nu de daterade
+lunchrätterna på Compass Groups egen sida. Rättens svenska namn, kategori
+och restaurangens eventuella rad med innehåll följer med. Vecka 49 gav
+tre rätter per vardag. Restaurangen anger lunchservering 11.00 till 13.30.
+[Seven Seasons](https://www.compass-group.se/restauranger-och-menyer/ovriga-restauranger/seven-seasons/).
+
+## Daawat Masthugget den 1 december 2026
+
+Daawat på Första Långgatan 30 serverar lunch på vardagar klockan 11 till
+15. Restaurangens lunchknapp går till Kvartersmenyn, där menyn har både
+veckonummer och år. Vecka 49 kostade de två dagsrätterna 155 kr.
+De fem stående alternativen har egna priser och gäller alla fem dagar.
+Dryck, tillbehör och priset för avhämtning står efter rätterna.
+Skrapan hämtar hela menyn på nytt och visar ett menybesked vid fel
+vecka eller ofullständiga dagsrubriker.
+[Restaurangen](https://daawat.se/masthugget/) och
+[lunchmenyn](https://daawatmasthugget.kvartersmenyn.se/).
+
 ## Reservmenyer och ändrade lunchkällor den 30 november 2026
 
 Måndagens publicering återanvände fem menyer efter källfel trots att
