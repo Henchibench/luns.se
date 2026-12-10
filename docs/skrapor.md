@@ -134,6 +134,21 @@ och rättnamnen i den renderade Luns sidan. En lokal lyckad skrapning räcker
 inte. Ingen ändring av skrapan behövdes i detta fall. Schemat i den länkade
 proceduren avgör när senare ändringar hämtas automatiskt.
 
+Vid fortsatt webbläsarkontroll samma dag upptäcktes även ett visningsfel.
+Torsdagens asiatiska rätt och fredagens Pad Thai innehöll radbrytningar i
+kalkylarkets beskrivning. Båda fanns i publicerade data men försvann när
+`parseDish` i `nextjs-luns-se/src/app/lib/menu.ts` tolkade texten, eftersom
+uttrycket bara accepterade en rad. Tolken accepterar nu hela beskrivningen
+och visar radbrytningar som blanksteg. Dag, kategori och pris bevaras.
+Detta ersätter slutsatsen att enbart ny hämtning löste hela felanmälan.
+
+Verifiering: regressionstest för LF, CRLF och CR i beskrivningar, samtliga
+47 JavaScript tester och produktionsbygge. Förhandsvisningen jämfördes vid
+390 och 1440 pixels bredd mot källans alla fem dagar. Åtta alternativ per
+dag, inklusive hela beskrivningar och kategorier, stämde. Ändringen levereras till Dev;
+Henrik släpper den till main. Återgång sker genom riktad `git revert` av
+visningsfixens commit och ordinarie släpp.
+
 Startsidan har en statisk platshållare för veckonumret som ersätts när
 JavaScript har läst arket. Restaurangens egen reservfil `menu.json` var
 också äldre. Använd inte någon av dem som belägg för aktuell veckomat;

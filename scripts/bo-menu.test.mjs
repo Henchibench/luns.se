@@ -21,6 +21,21 @@ function parse(rows, now = '2026-09-21T10:00:00Z') {
   return parseRestaurants({ BO: rows }, {}, new Date(now))[0];
 }
 
+test('District Ones radbrutna beskrivningar visas på rätt dag med hela texten', () => {
+  const rows = [
+    'Torsdag|<strong>Asiatisk</strong> - Risnudlar med biff,\r\n\r\njordnötter och nuoc mam.',
+    'Fredag|<strong>Pad Thai</strong> - Wokade risnudlar med kyckling, jordnötter\noch ägg.',
+    'Fredag|<strong>Lunch</strong> - Rätt med\rtillbehör\n(135 kr)',
+  ];
+  const result = parseRestaurants({ 'District One': rows }, {})[0];
+  assert.deepEqual(result.dishes, [
+    { day: 'Torsdag', category: 'Asiatisk', description: 'Risnudlar med biff, jordnötter och nuoc mam.', price: '' },
+    { day: 'Fredag', category: 'Pad Thai', description: 'Wokade risnudlar med kyckling, jordnötter och ägg.', price: '' },
+    { day: 'Fredag', category: 'Lunch', description: 'Rätt med tillbehör', price: '135:-' },
+  ]);
+  assert.equal(parseRestaurants({ 'District One': ['Ingen lunchmeny tillgänglig'] }, {})[0].dishes.length, 0);
+});
+
 test('bilden är metadata; pris, info och maträkning påverkas inte', () => {
   const result = parse([dish, 'INFO:Måndag - Restaurant Info: Kaffe ingår', 'MENU_IMAGE:'+JSON.stringify(image)]);
   assert.equal(result.dishes.length, 1);
