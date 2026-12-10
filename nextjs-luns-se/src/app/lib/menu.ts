@@ -143,10 +143,11 @@ export function dateForDay(day: string, now: Date = new Date()): Date {
 const PRICE_AT_END = /\((\d+)[.,]?\s*kr\)\s*$/i;
 
 function parseDish(raw: string): Dish | null {
-  const match = raw.match(/^([^|]+)\|<strong>(.*?)<\/strong>\s*-?\s*(.*)$/);
+  const match = raw.match(/^([^|]+)\|<strong>(.*?)<\/strong>\s*-?\s*([\s\S]*)$/);
   if (!match) return null;
 
-  let description = match[3].trim();
+  // Kalkylark kan innehålla radbrytningar inuti en och samma rätt.
+  let description = match[3].replace(/\s+/g, ' ').trim();
   let price = '';
   const priceMatch = description.match(PRICE_AT_END);
   if (priceMatch) {
