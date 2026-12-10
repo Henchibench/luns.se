@@ -117,6 +117,28 @@ nu restaurangens eget verifierade ark direkt. Samma kontroll av vecka och
 svenska kolumner gäller. Pris och serveringstider tas enbart från en
 hämtad lunchsida. Båda läsvägarna gav åtta rätter per dag vecka 49.
 
+### District One ändrar även under veckan
+
+Verifierat 2026-12-10 mot restaurangens renderade lunchflikar, dess publika
+kalkylark, Luns publicerade menydata och GitHubs körningshistorik.
+Felanmälan gällde ändrade rätter senare under veckan. Befintlig skrapa
+läste samtliga fem dagsrätter och tre gemensamma alternativ korrekt för
+varje vardag, inklusive kategorier och beskrivningar. Luns visade däremot
+innehållet från tisdagens hämtning. Samma veckonummer bevisar alltså inte
+att en publicerad meny fortfarande överensstämmer med källan.
+
+Vid detta fel ska befintligt `scrape-and-deploy.yml` startas på `main`
+enligt [publiceringsproceduren](utveckling.md#start-från-egen-server).
+Kontrollera sedan både `metadata.menu_source_dates` i den publika menyfilen
+och rättnamnen i den renderade Luns sidan. En lokal lyckad skrapning räcker
+inte. Ingen ändring av skrapan behövdes i detta fall. Schemat i den länkade
+proceduren avgör när senare ändringar hämtas automatiskt.
+
+Startsidan har en statisk platshållare för veckonumret som ersätts när
+JavaScript har läst arket. Restaurangens egen reservfil `menu.json` var
+också äldre. Använd inte någon av dem som belägg för aktuell veckomat;
+skrapan kontrollerar veckonumret i arket och återanvänder inte gamla menyer.
+
 ## Ophelia på Lindholmen, 2026-10-24
 
 Tillagd efter Henriks beställning utifrån ett tips via kontaktformuläret.
